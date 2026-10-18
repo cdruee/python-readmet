@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 '''
-This module conatins functions and objects for
+This module contains functions and objects for
 handling (mostly reading) less popular or vendor-specific
-data file formats used in meterology and neighboring
+data file formats used in meteorology and neighboring
 sciences.
 '''
 

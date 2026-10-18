@@ -5,15 +5,28 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "readmet"
 dynamic = ["version"]
-description = "Python library for reading and writing less popular formats used in meteorology."
+description = "Read and write meteorological data files: Campbell Scientific TOA5, Halo Photonics lidar HPL, Scintec SODAR FORMAT-1, AUSTAL DMNA and DWD AKTerm"
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "EUPL-1.2" }
 authors = [
     { name = "Clemens Drüe", email = "druee@uni-trier.de" },
 ]
+keywords = [
+    "meteorology", "atmospheric science", "file format", "pandas",
+    "TOA5", "Campbell Scientific", "datalogger", "LoggerNet",
+    "Halo Photonics", "Doppler lidar", "wind lidar", "hpl",
+    "Scintec", "SODAR", "scintillometer",
+    "AUSTAL", "AUSTAL2000", "LASAT", "DMNA", "dispersion model",
+    "AKTerm", "DWD",
+]
 classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Atmospheric Science",
+    "Topic :: Scientific/Engineering :: Physics",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
     "License :: OSI Approved :: European Union Public Licence 1.2 (EUPL 1.2)",
     "Operating System :: OS Independent",
 ]
@@ -25,10 +38,10 @@ dependencies = [
 [project.urls]
 Homepage = "https://github.com/cdruee/python-readmet"
 Source = "https://github.com/cdruee/python-readmet"
-Documentation = "http://druee.gitlab-pages.uni-trier.de/python-readmet/"
+Documentation = "https://druee.gitlab-pages.uni-trier.de/python-readmet/"
 
 [project.optional-dependencies]
-docs = ["sphinx", "sphinx-argparse", "sphinx-rtd-theme", "myst-parser"]
+docs = ["sphinx", "sphinx-sitemap"]
 test = ["pytest", "flake8"]
 
 [tool.setuptools]

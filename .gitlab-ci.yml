@@ -89,7 +89,7 @@ build_pages:
     - git fetch --tags
   script:
     - pip install build setuptools_scm
-    - pip install sphinx sphinx-argparse sphinx-rtd-theme myst-parser numpy pandas
+    - pip install sphinx sphinx-sitemap numpy pandas
     - pip install --no-deps -e .  # Install package so docs can import it
     - BUILDING_SPHINX=true sphinx-build -b html docs build/sphinx/html
     - mv build/sphinx/html/ public/

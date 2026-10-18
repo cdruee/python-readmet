@@ -7,7 +7,7 @@ created by Scintec AG, Rottenburg, Germany
 (https://scintec.com)
 
 The most comprehensive description of "FORMAT-1" can be found
-in the sodar software manual [APRu127]_ and of "FORMAT-1.1".
+in the sodar software manual [APRu127]_ and of "FORMAT-1.1"
 in the scintillometer software manual [SRun115]_.
 """
 
@@ -28,9 +28,9 @@ class DataFile(object):
     object class that holds data and metadata of a Scintec-1 file
 
     :param file: filename (optionally including path). \
-      If missing, an emtpy object is returned
+      If missing, an empty object is returned
     :param text: (optional) If ``True`` the raw file contents \
-      are containted as atrribute `text` in the object. If ``False`` \
+      are contained as attribute `text` in the object. If ``False`` \
       or missing, the raw file contents are discarded after parsing.
     """
 
@@ -375,7 +375,7 @@ class DataFile(object):
 
 def read(pattern):
     """
-    read a sequence of Scintec-1 files into one data structue
+    read a sequence of Scintec-1 files into one data structure
 
     :param pattern: a `globbing pattern \
         <https://en.wikipedia.org/wiki/Glob_(programming)>`_ \

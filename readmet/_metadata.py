@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 __title__ = 'readmet'
-__description__ = ('Python library for reading and writing '
-                   'less popular formats used in meteorology.')
+__description__ = ('Read and write meteorological data files: '
+                   'Campbell Scientific TOA5, Halo Photonics lidar HPL, '
+                   'Scintec SODAR FORMAT-1, AUSTAL DMNA and DWD AKTerm')
 __url__ = 'https://github.com/cdruee/python-readmet'
 __author__ = u'Clemens Drüe'
 __author_email__ = 'druee@uni-trier.de'
