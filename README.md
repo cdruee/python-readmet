@@ -3,6 +3,7 @@ readmet
 
 [![PyPI](https://img.shields.io/pypi/v/readmet)](https://pypi.org/project/readmet/)
 [![Documentation](https://img.shields.io/badge/docs-GitLab%20Pages-blue)](https://druee.gitlab-pages.uni-trier.de/python-readmet/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23455355.svg)](https://doi.org/10.5281/zenodo.23455355)
 [![License: EUPL-1.2](https://img.shields.io/badge/license-EUPL--1.2-blue)](LICENSE.txt)
 
 **Python readers (and writers) for vendor-specific meteorological data
@@ -91,6 +92,15 @@ Documentation
 
 Full documentation with one page per format:
 <https://druee.gitlab-pages.uni-trier.de/python-readmet/>
+
+Citing
+------
+
+If you use readmet in your research, please cite it via its Zenodo DOI
+[10.5281/zenodo.23455355](https://doi.org/10.5281/zenodo.23455355)
+(all versions; the Zenodo page lists a separate DOI for each release).
+Citation metadata are in [CITATION.cff](CITATION.cff); on GitHub, use
+*Cite this repository* in the sidebar to get APA or BibTeX.
 
 License
 -------
