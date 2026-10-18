@@ -1439,9 +1439,9 @@ class DataFile(object):
         loads the contents of a dmna file into the object
 
         :param file: filename (optionally including path). \
-          If missing, an emtpy
+          If missing, an empty
         :param text: (optional) If ``True`` the raw file contents \
-          are containted as atrribute `text` in the object. If ``False`` \
+          are contained as attribute `text` in the object. If ``False`` \
           or missing, the raw file contents are discarded after parsing.
         :param header_only: (optional) If ``True`` skip loading the data. \
           Useful for fast scanning of file headers.

@@ -141,16 +141,16 @@ def precipitation_from_synop(synop):
 
 class DataFile(object):
     """
-    object class that holds data and metadata of a dmna file
+    object class that holds data and metadata of an AKTerm file
 
     :param file: (optional, string) filename (optionally including path). \
-        If missing, an emtpy object is returned
-    :param data: (optional, padas.DataFrame) timeseries data. \
+        If missing, an empty object is returned
+    :param data: (optional, pandas.DataFrame) timeseries data. \
         Expected format: Time (datetime64) as data index,
-        wind speed in m/s in column ``FF``, winddirection din degrees in
+        wind speed in m/s in column ``FF``, wind direction in degrees in
         column ``DD``, stability class in column ``KM``.
         Precipitation amount in mm column `PP` if prec is True.
-    :param z0: (optional, float) surface roughness lenght in m.
+    :param z0: (optional, float) surface roughness length in m.
         This parameter is only used if `data` is given.
         If ``None`` or missing, effective anemometer height are set to 0.
     :param has: (optional, float) height of the anemometer in m.
@@ -438,6 +438,7 @@ class DataFile(object):
     def set_h_anemo(self, z0=None, has=None):
         """
         sets the effective anemometer height(s) from z0 and has
+
         :param z0: roughness length at the site of the wind measurement in m
         :param has: height of the wind measurement in m.
             If ``None`` or missing, 10 m is used.
@@ -482,7 +483,7 @@ class DataFile(object):
         loads the contents of an akterm file into the object
 
         :param file: filename (optionally including path). \
-            If missing, an emtpy
+            If missing, an empty
         :return: DataFrame with datetime as index, FF in m/s,
             DD in DEG, an KM Korman/Meixner stability class,
             columns QDD,QFF,QQ1,QQ1,HM are contained as in the
@@ -537,12 +538,13 @@ class DataFile(object):
 
 def h_eff(z0s, has):
     """
-    calulate effectice anemometer heights for all
-    roughness-length classes used in asutal2000
+    calculate effective anemometer heights for all
+    roughness-length classes used in AUSTAL2000
+
     :param z0s: roughness length at the site of the wind measurement in m
     :param has: height of the wind measurement in m
     :return: list of length 9 containing the nine
-        effecive anemometer heights
+        effective anemometer heights
     :rtype: list(9)
     """
     href = 250

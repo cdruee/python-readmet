@@ -7,7 +7,7 @@ created by Campbell Scientific (R), Logan, Utah, USA
 (https://www.campbellsci.com)
 
 The most comprehensive description of this format can be found
-in the LoggerNet sofatware manual from Campbell Scientific,
+in the LoggerNet software manual from Campbell Scientific,
 e.g. Version 4.1 [CS2011]_.
 """
 
@@ -21,7 +21,7 @@ logger = logging.getLogger(__name__)
 
 class Header(dict):
     """
-    object class that holds metadate contained in the TOA5 header
+    object class that holds metadata contained in the TOA5 header
 
     can be accessed like ``dict``
     """
@@ -66,7 +66,7 @@ def getfields(line):
 
 def check_file(filename):
     """
-    checks is the given file exists, is readable, and is a TOA5 file
+    checks if the given file exists, is readable, and is a TOA5 file
 
     :param filename: file name (optionally including path)
     :returns: ``True`` if file is valid TOA5, ``False`` else.
@@ -245,7 +245,7 @@ def format_field(v: float):
 
 def write_data(file, values):
     """
-    writes data to the file. Data are appendend to file if file exists,
+    writes data to the file. Data are appended to file if file exists,
     leaving a header or other data in place
 
     :param file: file name (optionally including path)
@@ -277,7 +277,7 @@ def write_file(filename, header, data):
 
 def write(filename, header, data):
     """
-    checks, if data and header are consistsnt and then
+    checks, if data and header are consistent and then
     writes header plus data to the file,
     overwriting any information if the file exists.
 
@@ -297,7 +297,7 @@ def read(filename):
     :param filename: file name (optionally including path)
 
     :returns: header and data from file given
-    :rtype: ``Header`` and ``panads.DataFrame``
+    :rtype: ``Header`` and ``pandas.DataFrame``
     """
     logger.info("reading file: %s" % filename)
     return get_header(filename), get_data(filename)

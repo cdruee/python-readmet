@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+type: software
+title: "readmet: Python readers for meteorological data file formats"
+abstract: >-
+  readmet is a Python library for reading and writing less popular or
+  vendor-specific data file formats used in meteorology and neighboring
+  sciences: Campbell Scientific TOA5 datalogger files, Halo Photonics
+  StreamLine Doppler wind lidar .hpl files, Scintec FORMAT-1 / FORMAT-1.1
+  SODAR and scintillometer files, DMNA files of the AUSTAL / LASAT
+  dispersion models, and DWD AKTerm dispersion class time series.
+  Data are returned as pandas DataFrames or numpy arrays.
+authors:
+  - family-names: "Drüe"
+    given-names: "Clemens"
+    email: druee@uni-trier.de
+    affiliation: "Meteorologie und Klimatologie (formerly Umweltmeteorologie), Trier University"
+    orcid: "https://orcid.org/0000-0002-8240-9031"
+license: EUPL-1.2
+repository-code: "https://github.com/cdruee/python-readmet"
+url: "https://druee.gitlab-pages.uni-trier.de/python-readmet/"
+keywords:
+  - meteorology
+  - atmospheric science
+  - Python
+  - pandas
+  - TOA5
+  - Campbell Scientific
+  - datalogger
+  - Halo Photonics
+  - Doppler lidar
+  - Scintec
+  - SODAR
+  - scintillometer
+  - AUSTAL
+  - LASAT
+  - DMNA
+  - AKTerm
+  - DWD
+doi: "10.5281/zenodo.23455355"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.23455355"
+    description: "Concept DOI (all versions, resolves to the latest)"
