@@ -7,8 +7,10 @@
       dispersion model, Ausbreitungsrechnung, TA Luft, concentration grid,
       Python, numpy
 
-DMNA – AUSTAL / LASAT dispersion model files
-============================================
+DMNA
+====
+
+**AUSTAL / LASAT dispersion model files**
 
 The module :mod:`readmet.dmna` reads and writes the **DMNA** data
 format of the atmospheric dispersion models AUSTAL, AUSTAL2000

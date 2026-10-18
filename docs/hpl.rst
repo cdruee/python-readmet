@@ -6,8 +6,10 @@
       hpl file, VAD, RHI, PPI, Stare, wind profile, radial velocity,
       backscatter, Python, pandas
 
-HPL – Halo Photonics Doppler wind lidar files
-=============================================
+HPL
+===
+
+**Halo Photonics Doppler wind lidar files**
 
 The module :mod:`readmet.hpl` reads ``.hpl`` files written by
 `Halo Photonics <https://halo-photonics.com>`_ StreamLine scanning

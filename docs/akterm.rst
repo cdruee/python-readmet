@@ -6,8 +6,10 @@
       Ausbreitungsklassen-Zeitreihe, Ausbreitungsklasse, Klug/Manier,
       AUSTAL, AUSTAL2000, TA Luft, Anemometerhöhe, Python, pandas
 
-AKTerm – DWD dispersion class time series
-=========================================
+AKTerm
+======
+
+**DWD dispersion class time series**
 
 The module :mod:`readmet.akterm` reads and writes **AKTerm** files
 (*Ausbreitungsklassen-Zeitreihe*) as provided by the German weather

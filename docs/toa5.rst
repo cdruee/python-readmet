@@ -5,8 +5,10 @@
    :keywords: TOA5, Campbell Scientific, datalogger, CR1000, CR1000X,
       CR3000, CR6, LoggerNet, dat file, Python, pandas
 
-TOA5 – Campbell Scientific datalogger files
-===========================================
+TOA5
+====
+
+**Campbell Scientific datalogger files**
 
 The module :mod:`readmet.toa5` reads and writes files in the
 **TOA5** ("Table Oriented ASCII") format written by

@@ -92,18 +92,3 @@ latex_documents = [
     (master_doc, 'readmet.tex', 'readmet Documentation',
      author, 'manual'),
 ]
-
-# -- Options for manual page output ---------------------------------------
-
-man_pages = [
-    (master_doc, 'readmet', 'readmet Documentation',
-     [author], 1)
-]
-
-# -- Options for Texinfo output -------------------------------------------
-
-texinfo_documents = [
-    (master_doc, 'readmet', 'readmet Documentation',
-     author, 'readmet', readmet.__description__,
-     'Miscellaneous'),
-]

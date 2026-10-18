@@ -5,8 +5,10 @@
    :keywords: Scintec, FORMAT-1, FORMAT-1.1, SODAR, RASS, wind profiler,
       MFAS, SFAS, scintillometer, APRun, SRun, mnd, Python, pandas
 
-Scintec FORMAT-1 – SODAR and scintillometer files
-=================================================
+Scintec FORMAT-1
+================
+
+**SODAR and scintillometer files**
 
 The module :mod:`readmet.scintec1` reads files in the
 **Scintec FORMAT-1** and **FORMAT-1.1** text formats written by
