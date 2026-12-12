@@ -141,11 +141,9 @@ def get_data(filename):
                        quotechar='"', na_values=['NAN', '+INF', '-INF'])
     data.columns = header['column_names']
     # if there are fractional seconds, make all timestamps have them
-    if any("." in x for x in data['TIMESTAMP']):
-        fmt = '%Y-%m-%d %H:%M:%S.%f'
-    else:
-        fmt = '%Y-%m-%d %H:%M:%S'
-    data.index = pd.to_datetime(data['TIMESTAMP'], format=fmt)
+    ts = data['TIMESTAMP'].astype(str)
+    ts = ts.where(ts.str.contains('.', regex=False), ts + '.0')
+    data.index = pd.to_datetime(ts, format='%Y-%m-%d %H:%M:%S.%f')
     return data
 
 
