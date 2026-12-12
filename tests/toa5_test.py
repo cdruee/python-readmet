@@ -11,6 +11,7 @@ import unittest.mock as mock
 
 import os
 import tempfile
+import warnings
 import pandas as pd
 
 import readmet
@@ -154,6 +155,85 @@ class Test_read_data(unittest.TestCase):
         ref = -0.033878819433333
         res = self.data['Uz_Avg'].mean()
         self.assertAlmostEqual(res, ref, places=5)
+
+
+class Test_read_damaged_data(unittest.TestCase):
+    # damaged lines (e.g. NUL bytes left by a power failure)
+    # are skipped with a warning
+    def __init__(self, *args):
+        unittest.TestCase.__init__(self, *args)
+        self.tempdir = tempfile.mkdtemp()
+        self.reference = readmet.toa5.get_data(toa5_test_file)
+
+    def assertDataframeEqual(self, a, b):
+        try:
+            pd.testing.assert_frame_equal(a, b)
+        except AssertionError as e:
+            raise self.failureException(e.args) from e
+
+    def damaged_copy(self, inside=b'', trailer=b''):
+        # copy of the test file with ``inside`` after the first
+        # data line and ``trailer`` at the end
+        test_file = os.path.join(self.tempdir, 'TOA5_damaged.dat')
+        with open(toa5_test_file, 'rb') as f:
+            lines = f.read().splitlines(keepends=True)
+        with open(test_file, 'wb') as F:
+            F.write(b''.join(lines[:5]) + inside +
+                    b''.join(lines[5:]) + trailer)
+        return test_file
+
+    def read(self, test_file):
+        with warnings.catch_warnings(record=True) as w:
+            warnings.simplefilter('always')
+            data = readmet.toa5.get_data(test_file)
+        os.remove(test_file)
+        return data, [str(x.message) for x in w]
+
+    def test_no_warning(self):
+        data, messages = self.read(self.damaged_copy())
+        self.assertDataframeEqual(data, self.reference)
+        self.assertListEqual(messages, [])
+
+    def test_trailing_nul(self):
+        test_file = self.damaged_copy(
+            trailer=b'\x00' * 61 + b'  \n' + b'\x00' * 29)
+        data, messages = self.read(test_file)
+        self.assertDataframeEqual(data, self.reference)
+        self.assertEqual(len(messages), 1)
+        self.assertIn('2 damaged line(s) skipped', messages[0])
+
+    def test_trailing_nul_after_data(self):
+        # NUL bytes at the end of the last data line
+        test_file = self.damaged_copy()
+        with open(test_file, 'rb') as f:
+            content = f.read().rstrip(b'\r\n')
+        with open(test_file, 'wb') as f:
+            f.write(content + b'\x00' * 10)
+        data, messages = self.read(test_file)
+        self.assertDataframeEqual(data, self.reference)
+        self.assertEqual(len(messages), 1)
+        self.assertIn('0 damaged line(s) skipped, 1 repaired', messages[0])
+
+    def test_damage_inside(self):
+        test_file = self.damaged_copy(
+            inside=b',,,,,,,,,,,\n"",,\n\x00\x00\x00\ngarbage\n')
+        data, messages = self.read(test_file)
+        self.assertDataframeEqual(data, self.reference)
+        self.assertEqual(len(messages), 1)
+        self.assertIn('4 damaged line(s) skipped', messages[0])
+
+    def test_blank_lines(self):
+        # blank lines are not counted as damage
+        test_file = self.damaged_copy(inside=b'\n  \n', trailer=b'\n\n')
+        data, messages = self.read(test_file)
+        self.assertDataframeEqual(data, self.reference)
+        self.assertListEqual(messages, [])
+
+    def test_dtypes(self):
+        test_file = self.damaged_copy(trailer=b'\x00' * 30)
+        data, messages = self.read(test_file)
+        self.assertEqual(data['RECORD'].dtype, self.reference['RECORD'].dtype)
+        self.assertEqual(data['Uz_Avg'].dtype, self.reference['Uz_Avg'].dtype)
 
 
 class Test_write_data(unittest.TestCase):
