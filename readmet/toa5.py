@@ -129,6 +129,8 @@ def get_header(filename):
     return header
 
 
+_NON_PRINTABLE = dict.fromkeys(
+    [c for c in range(32) if c not in (9, 10, 13)] + [127])
 _TIMESTAMP_LINE = re.compile(r'\s*"?\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}:\d{2}')
 
 
@@ -142,14 +144,18 @@ def get_data(filename):
     :rtype: ``pandas.DataFrame``
     """
     header = get_header(filename)
-    # skip damaged lines that do not start with a time stamp
-    # (e.g. NUL bytes left at the end of a file by a power failure)
+    # skip damaged lines that do not start with a time stamp and remove
+    # non-printable characters (e.g. NUL bytes left by a power failure)
     with open(filename, 'r', errors='replace') as fid:
         lines = [x for x in fid.readlines()[4:] if x.strip()]
-    good = [x for x in lines if _TIMESTAMP_LINE.match(x)]
-    if len(good) < len(lines):
-        warnings.warn('{:s}: {:d} damaged line(s) skipped'.format(
-            str(filename), len(lines) - len(good)))
+    cleaned = [x.translate(_NON_PRINTABLE) for x in lines]
+    good = [x for x in cleaned if _TIMESTAMP_LINE.match(x)]
+    skipped = len(lines) - len(good)
+    repaired = sum(1 for x, y in zip(lines, cleaned)
+                   if x != y and _TIMESTAMP_LINE.match(y))
+    if skipped or repaired:
+        warnings.warn('{:s}: {:d} damaged line(s) skipped, '
+                      '{:d} repaired'.format(str(filename), skipped, repaired))
     data = pd.read_csv(io.StringIO(''.join(good)), header=None, sep=',',
                        quotechar='"', na_values=['NAN', '+INF', '-INF'])
     data.columns = header['column_names']
