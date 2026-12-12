@@ -11,8 +11,10 @@ in the LoggerNet software manual from Campbell Scientific,
 e.g. Version 4.1 [CS2011]_.
 """
 
+import io
 import re
 import csv
+import warnings
 import pandas as pd
 import logging
 import numbers
@@ -127,6 +129,9 @@ def get_header(filename):
     return header
 
 
+_TIMESTAMP_LINE = re.compile(r'\s*"?\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}:\d{2}')
+
+
 def get_data(filename):
     """
     extracts data table from the file
@@ -137,7 +142,15 @@ def get_data(filename):
     :rtype: ``pandas.DataFrame``
     """
     header = get_header(filename)
-    data = pd.read_csv(filename, header=None, skiprows=4, sep=',',
+    # skip damaged lines that do not start with a time stamp
+    # (e.g. NUL bytes left at the end of a file by a power failure)
+    with open(filename, 'r', errors='replace') as fid:
+        lines = [x for x in fid.readlines()[4:] if x.strip()]
+    good = [x for x in lines if _TIMESTAMP_LINE.match(x)]
+    if len(good) < len(lines):
+        warnings.warn('{:s}: {:d} damaged line(s) skipped'.format(
+            str(filename), len(lines) - len(good)))
+    data = pd.read_csv(io.StringIO(''.join(good)), header=None, sep=',',
                        quotechar='"', na_values=['NAN', '+INF', '-INF'])
     data.columns = header['column_names']
     # if there are fractional seconds, make all timestamps have them
